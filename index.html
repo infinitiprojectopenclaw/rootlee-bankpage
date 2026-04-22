@@ -1,0 +1,1214 @@
+<!--
+  TEMPLATE 02 — BRUTALIST COMMERCE / FITNESS
+  ------------------------------------------------
+  Direction artistique : Brutalist web. Heavy geometric sans, black & white
+  with single accent orange, hard grids, raw borders 2–3px, zero border-radius,
+  uppercase everywhere, dense information architecture. Noise / grain texture,
+  big numerical labels, monospace data. Tough, confident, performance-first.
+
+  Niche ciblée : FITNESS (resistance bands, yoga, home gym gear MidsUP)
+  Prix : $7.99 / $14.99 / $24.99 / $29.99 / $39.99 / $44.99 / $49.99 / $59.99
+
+  Typos (Google Fonts) :
+    - Display : "Archivo Black" (massive titles)
+    - UI / data : "Space Mono" (labels, numbers, meta)
+    - Body : "Archivo" (copy)
+
+  Références D2C : Gymshark (raw energy), Bandit Running, Tracksmith brutalist
+                    alt, Nike SNKRS drops, YPB / Alo cold aesthetic
+
+  Couleur --red : #FF6600 (hazard orange — performance)
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Rootlee — Honest Garden Tools</title>
+<meta name="description" content="Quality products for everyday life. Clean design, honest materials, shipped worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#FF6600;
+  --red-dk:#CC4E00;
+  --red-lt:#FFE7D4;
+  --ink:#0A0A0A;
+  --muted:#666;
+  --bg:#F2F2EE;
+  --warm:#E8E6DF;
+  --border:#0A0A0A;
+  --r:0px;
+  --r-lg:0px;
+  --hh:64px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.page{max-width:100vw;overflow-x:hidden;display:none;padding-top:var(--hh)}
+.page.active{display:block;flex:1}
+
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-0.02em;text-transform:uppercase;line-height:0.9}
+.mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase}
+.eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink)}
+
+/* Grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:0.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ============ HEADER ============ */
+#site-header{
+  position:fixed;top:0;left:0;right:0;height:var(--hh);
+  background:var(--ink);color:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;z-index:50;
+  border-bottom:3px solid var(--red);
+}
+#logo{
+  font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:-0.01em;
+  text-transform:uppercase;
+  /* LOGO_PLACEHOLDER */
+}
+#logo b{color:var(--red)}
+.nav-desk{display:none;gap:28px}
+.nav-desk a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 0;position:relative}
+.nav-desk a:hover{color:var(--red)}
+.hdr-right{display:flex;gap:4px;align-items:center}
+#cart-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;
+  padding:0 16px;height:44px;
+  font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;
+  border:2px solid var(--red);
+}
+#cart-btn:hover{background:var(--ink);color:var(--red)}
+#cart-count{
+  background:var(--ink);color:var(--red);
+  min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:'Space Mono',monospace;
+}
+#ham{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+#ham span{display:block;width:22px;height:2px;background:var(--bg)}
+@media(min-width:900px){ #ham{display:none} .nav-desk{display:flex} }
+
+#mob-nav{
+  position:fixed;inset:var(--hh) 0 0 0;background:var(--ink);color:var(--bg);
+  padding:32px 24px;transform:translateX(100%);transition:transform .25s;
+  z-index:40;overflow-y:auto;
+}
+#mob-nav.open{transform:translateX(0)}
+#mob-nav a{display:block;font-family:'Archivo Black',sans-serif;font-size:40px;text-transform:uppercase;padding:10px 0;border-bottom:2px solid #222}
+#mob-nav a:hover{color:var(--red)}
+#mob-nav .legal{margin-top:32px}
+#mob-nav .legal a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;padding:8px 0;border:0}
+
+.ticker{
+  background:var(--red);color:var(--ink);
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:700;
+  border-bottom:2px solid var(--ink);
+}
+.ticker .inner{display:inline-block;animation:scroll 40s linear infinite}
+.ticker .inner span{margin:0 24px}
+.ticker .inner::after{content:"";display:inline-block;width:40px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ HOME ============ */
+.hero{
+  background:var(--ink);color:var(--bg);
+  border-bottom:3px solid var(--red);
+  padding:40px 20px 60px;position:relative;overflow:hidden;
+}
+.hero-inner{max-width:1400px;margin:0 auto;position:relative;z-index:2}
+.hero-meta{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#999;margin-bottom:30px}
+.hero h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(56px,14vw,180px);line-height:0.82;
+  letter-spacing:-0.04em;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.hero h1 em{font-style:normal;color:var(--red);display:inline-block}
+.hero h1 .sl{display:block;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:6px;text-underline-offset:8px}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:24px;margin-top:40px;align-items:end;
+}
+.hero-copy{max-width:44ch;color:#CCC;font-size:16px;line-height:1.55}
+.hero-ctas{display:flex;gap:0;flex-wrap:wrap}
+.btn-primary{
+  background:var(--red);color:var(--ink);
+  padding:18px 28px;
+  font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;
+  border:2px solid var(--red);
+  min-height:52px;display:inline-flex;align-items:center;gap:10px;
+  transition:all .15s;
+}
+.btn-primary:hover{background:var(--ink);color:var(--red)}
+.btn-primary svg{width:16px;height:16px}
+.btn-ghost{
+  background:transparent;color:var(--bg);
+  border:2px solid var(--bg);
+  padding:18px 28px;
+  font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;
+  min-height:52px;display:inline-flex;align-items:center;
+  margin-left:-2px;
+}
+.btn-ghost:hover{background:var(--bg);color:var(--ink)}
+.hero-vis{
+  background:linear-gradient(135deg,#2a2a2a 0%,#0a0a0a 100%);
+  border:2px solid var(--red);
+  aspect-ratio:4/5;
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:20px;
+}
+.hero-vis::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 20px,rgba(255,102,0,0.06) 20px,rgba(255,102,0,0.06) 21px)}
+.hero-vis .lbl{position:relative;z-index:2;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#999}
+.hero-vis .bignum{position:absolute;top:20px;left:20px;font-family:'Archivo Black',sans-serif;font-size:120px;color:rgba(255,102,0,0.2);line-height:1;letter-spacing:-0.06em}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.4fr 1fr;gap:48px}
+}
+
+/* USP strip */
+.usps{
+  display:grid;grid-template-columns:2fr 2fr;
+  border-bottom:2px solid var(--ink);
+}
+.usps div{
+  padding:20px 18px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+}
+.usps div:nth-child(2),.usps div:nth-child(4){border-right:0}
+.usps div:nth-child(3),.usps div:nth-child(4){border-bottom:0}
+.usps .t{font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;line-height:1.1}
+.usps .s{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@media(min-width:800px){
+  .usps{grid-template-columns:repeat(4,1fr)}
+  .usps div{border-bottom:0}
+  .usps div:last-child{border-right:0}
+}
+
+/* Section */
+.section{padding:60px 20px;max-width:1400px;margin:0 auto}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:32px;
+}
+.section-head h2{font-family:'Archivo Black',sans-serif;font-size:clamp(36px,7vw,72px);line-height:0.9;text-transform:uppercase;letter-spacing:-0.03em}
+.section-head .idx{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Grids */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:0;border-left:2px solid var(--ink);border-top:2px solid var(--ink)}
+@media(min-width:700px){.pg{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.pg{grid-template-columns:repeat(4,1fr)}}
+
+.pcard{
+  cursor:pointer;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  background:var(--bg);position:relative;transition:background .15s;
+}
+.pcard:hover{background:var(--warm)}
+.pcard:hover .img{background-color:#000}
+.pcard .img{
+  aspect-ratio:1/1;position:relative;overflow:hidden;
+  background:#1a1a1a;display:flex;align-items:center;justify-content:center;
+  border-bottom:2px solid var(--ink);
+}
+.pcard .img .hue{position:absolute;inset:0}
+.pcard .img .stripe{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 30px,rgba(0,0,0,0.15) 30px 31px)}
+.pcard .img .bignum{position:absolute;top:10px;right:12px;font-family:'Archivo Black',sans-serif;font-size:48px;color:rgba(255,255,255,0.9);line-height:1;letter-spacing:-0.05em}
+.pcard .body{padding:16px}
+.pcard .cat{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pcard h3{font-family:'Archivo Black',sans-serif;font-size:17px;line-height:1.05;text-transform:uppercase;margin-bottom:8px}
+.pcard .price{font-family:'Space Mono',monospace;font-size:14px;font-weight:700}
+
+/* Stat block */
+.stats{
+  background:var(--ink);color:var(--bg);
+  padding:60px 20px;border-top:3px solid var(--red);border-bottom:3px solid var(--red);
+}
+.stats-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:700px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:24px;border-right:2px solid #222;border-bottom:2px solid #222}
+.stat:last-child{border-right:0}
+.stat .n{font-family:'Archivo Black',sans-serif;font-size:clamp(44px,8vw,72px);color:var(--red);line-height:1;letter-spacing:-0.03em}
+.stat .l{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;color:#999}
+@media(min-width:700px){.stat{border-bottom:0}}
+
+/* Manifesto */
+.manifesto{
+  padding:80px 20px;max-width:1100px;margin:0 auto;
+}
+.manifesto h2{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(36px,6vw,72px);
+  line-height:0.95;text-transform:uppercase;letter-spacing:-0.03em;
+}
+.manifesto h2 mark{background:var(--red);color:var(--ink);padding:0 6px}
+
+/* ============ SHOP ============ */
+.shop-hero{padding:48px 20px 32px;border-bottom:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.shop-hero .w{max-width:1400px;margin:0 auto}
+.shop-hero h1{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,10vw,120px);line-height:0.88;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:16px}
+.shop-hero h1 em{font-style:normal;color:var(--red)}
+.shop-hero p{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.06em;color:#CCC;max-width:60ch;text-transform:uppercase}
+.shop-filters{
+  display:flex;gap:0;padding:0 0 0 20px;flex-wrap:nowrap;overflow-x:auto;
+  border-bottom:2px solid var(--ink);background:var(--bg);
+  position:sticky;top:var(--hh);z-index:30;
+}
+.chip{
+  padding:14px 20px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  border:0;border-right:2px solid var(--ink);white-space:nowrap;min-height:44px;
+}
+.chip.active{background:var(--red);color:var(--ink);font-weight:700}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.chip.active:hover{background:var(--red);color:var(--ink)}
+
+/* ============ PDP ============ */
+.pdp{border-top:0}
+.pdp-grid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:900px){.pdp-grid{grid-template-columns:1.2fr 1fr}}
+.pdp-gallery{background:#1a1a1a;position:relative;border-right:2px solid var(--ink)}
+#pd-main{
+  aspect-ratio:1/1;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#FF6600 0%,#CC4E00 100%);
+}
+#pd-main::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 30px,rgba(0,0,0,0.15) 30px 31px)}
+#pd-main .lbl{position:absolute;bottom:16px;left:16px;color:#fff;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;opacity:0.7;z-index:2}
+#pd-main .bignum{position:absolute;top:16px;right:16px;color:rgba(255,255,255,0.9);font-family:'Archivo Black',sans-serif;font-size:88px;line-height:1;letter-spacing:-0.05em;z-index:2}
+#pd-thumbs{display:flex;gap:0;padding:0;border-top:2px solid var(--ink);background:var(--ink)}
+#pd-thumbs .thumb{
+  width:25%;aspect-ratio:1/1;flex-shrink:0;
+  background:linear-gradient(135deg,#FF6600,#CC4E00);
+  cursor:pointer;border-right:2px solid var(--ink);position:relative;
+  opacity:0.5;
+}
+#pd-thumbs .thumb:last-child{border-right:0}
+#pd-thumbs .thumb.active{opacity:1}
+#pd-thumbs .thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 15px,rgba(0,0,0,0.2) 15px 16px)}
+
+.pdp-info{padding:32px 20px 60px;border-bottom:2px solid var(--ink)}
+#pd-breadcrumb{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+#pd-breadcrumb a:hover{color:var(--red)}
+.pd-tag{display:inline-block;background:var(--ink);color:var(--red);padding:4px 10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px}
+#pd-name{font-family:'Archivo Black',sans-serif;font-size:clamp(32px,6vw,56px);line-height:0.95;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:20px}
+.pd-prices{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+#pd-price{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--red)}
+#pd-old,#pd-save{display:none !important}
+.pd-desc{color:#333;margin:24px 0;max-width:54ch;line-height:1.6}
+.pd-qty{display:flex;align-items:center;gap:16px;margin:20px 0;flex-wrap:wrap}
+.pd-qty span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.qty-ctrl{display:inline-flex;align-items:center;border:2px solid var(--ink)}
+.qty-ctrl button{width:44px;height:44px;font-size:20px;font-weight:700}
+.qty-ctrl button:hover{background:var(--ink);color:var(--red)}
+#det-qty{width:48px;text-align:center;font-family:'Space Mono',monospace;font-size:16px;font-weight:700}
+#pd-add-btn{
+  width:100%;background:var(--red);color:var(--ink);border:2px solid var(--red);
+  padding:22px;font-family:'Archivo Black',sans-serif;font-size:16px;letter-spacing:0.05em;text-transform:uppercase;
+  min-height:56px;margin:12px 0;transition:all .15s;
+}
+#pd-add-btn:hover{background:var(--ink);color:var(--red)}
+#pd-pay-logos{display:flex;gap:8px;align-items:center;margin-top:20px;flex-wrap:wrap;padding:14px;border:2px solid var(--ink);background:#fff}
+#pd-pay-logos .ph{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+
+.pd-details{margin-top:32px;border-top:2px solid var(--ink)}
+.pd-details details{border-bottom:2px solid var(--ink);padding:18px 0}
+.pd-details summary{cursor:pointer;display:flex;justify-content:space-between;font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:0.02em;text-transform:uppercase;list-style:none}
+.pd-details summary::-webkit-details-marker{display:none}
+.pd-details summary::after{content:"[+]";font-family:'Space Mono',monospace}
+.pd-details details[open] summary::after{content:"[−]"}
+.pd-details p{margin-top:14px;color:#444;line-height:1.6}
+
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border:2px solid var(--ink)}
+.spec-grid div{padding:10px 14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase}
+.spec-grid div:nth-child(2n){border-right:0}
+.spec-grid div:nth-last-child(-n+2){border-bottom:0}
+.spec-grid div span{color:var(--muted);display:block;font-size:9px;letter-spacing:0.14em;margin-bottom:2px}
+
+/* ============ CART ============ */
+.cart-wrap{padding:40px 20px 60px;max-width:1200px;margin:0 auto}
+.cart-wrap h1{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,9vw,88px);line-height:0.9;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:8px}
+.cart-wrap .sub{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+#cart-grid{border-top:2px solid var(--ink)}
+.citem{
+  display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;
+  padding:18px 0;border-bottom:2px solid var(--ink);
+}
+.citem .ci-img{width:80px;height:80px;background:var(--red);position:relative}
+.citem .ci-img::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,0.15) 10px 11px)}
+.citem h4{font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:4px}
+.citem .ci-meta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.citem .ci-qty{display:inline-flex;align-items:center;gap:0;border:2px solid var(--ink);margin-top:10px}
+.citem .ci-qty button{width:32px;height:32px;font-weight:700}
+.citem .ci-qty button:hover{background:var(--ink);color:var(--red)}
+.citem .ci-qty span{width:32px;text-align:center;font-family:'Space Mono',monospace;font-weight:700}
+.citem .ci-right{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.citem .ci-price{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--red)}
+.citem .ci-remove{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:underline}
+
+.cart-summary{
+  margin-top:32px;padding:24px;background:var(--ink);color:var(--bg);
+  border:3px solid var(--red);max-width:480px;margin-left:auto;
+}
+.cart-summary .line{display:flex;justify-content:space-between;padding:8px 0;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.06em;text-transform:uppercase}
+.cart-summary .line.total{border-top:2px solid #333;margin-top:10px;padding-top:16px;font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--red)}
+.cart-summary button{width:100%;margin-top:18px}
+.cart-empty{text-align:center;padding:80px 20px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
+
+/* ============ CHECKOUT ============ */
+.co-wrap{max-width:1200px;margin:0 auto;padding:32px 20px 60px}
+.co-progress{display:flex;gap:8px;align-items:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:32px;padding-bottom:20px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.co-progress .on{color:var(--ink);font-weight:700}
+.co-progress .on.cur{background:var(--red);color:var(--ink);padding:4px 10px}
+.co-progress span{color:var(--muted)}
+.co-grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:900px){.co-grid{grid-template-columns:1.4fr 1fr;gap:48px}}
+.co-section{margin-bottom:28px;border:2px solid var(--ink);padding:20px;background:#fff}
+.co-section h3{font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:14px;border:2px solid var(--ink);background:var(--bg);
+  font-size:15px;font-family:'Space Mono',monospace;min-height:48px;
+}
+.field input:focus,.field select:focus{outline:0;background:#fff;border-color:var(--red)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fr3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.coupon{display:flex;gap:0;margin:16px 0 20px;border:2px solid var(--ink)}
+.coupon input{flex:1;padding:12px;border:0;background:var(--bg);font-family:'Space Mono',monospace}
+.coupon button{padding:0 18px;background:var(--ink);color:var(--red);font-family:'Archivo Black',sans-serif;font-size:11px;letter-spacing:0.06em;text-transform:uppercase}
+.co-summary{background:var(--ink);color:var(--bg);padding:24px;border:3px solid var(--red);height:fit-content;position:sticky;top:calc(var(--hh) + 20px)}
+.co-summary h4{font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;margin-bottom:16px;color:var(--red)}
+.co-summary .line{display:flex;justify-content:space-between;padding:6px 0;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase}
+.co-summary .line.total{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--red);border-top:2px solid #333;margin-top:10px;padding-top:14px}
+.tc-row{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-family:'Space Mono',monospace;font-size:11px;line-height:1.5;color:#CCC;letter-spacing:0.02em}
+#tc-checkbox{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex-shrink:0}
+#place-order-btn{
+  width:100%;padding:22px;background:var(--red);color:var(--ink);border:2px solid var(--red);
+  font-family:'Archivo Black',sans-serif;font-size:16px;letter-spacing:0.05em;text-transform:uppercase;min-height:56px;
+}
+#place-order-btn:hover{background:var(--ink);color:var(--red)}
+#place-order-btn:disabled{opacity:0.3;cursor:not-allowed;background:#333;color:#666;border-color:#333}
+#co-pay-logos{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;padding:12px;border:2px solid var(--ink);background:var(--bg)}
+
+/* ============ Contact / Legal ============ */
+.text-page{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+.text-page h1{font-family:'Archivo Black',sans-serif;font-size:clamp(44px,9vw,96px);line-height:0.9;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:20px}
+.text-page h1 em{font-style:normal;color:var(--red)}
+.text-page h2{font-family:'Archivo Black',sans-serif;font-size:22px;text-transform:uppercase;margin:28px 0 10px}
+.text-page p{line-height:1.7;margin-bottom:14px;color:#333}
+.text-page a{color:var(--red);text-decoration:underline}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:32px;border:2px solid var(--ink)}
+@media(min-width:700px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
+.contact-card{padding:24px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.contact-card:last-child{border-right:0;border-bottom:0}
+@media(min-width:700px){.contact-card{border-bottom:0}}
+.contact-card .eyebrow{margin-bottom:10px;color:var(--red)}
+.contact-card strong{font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;display:block;line-height:1.2}
+
+/* Footer */
+footer{background:var(--ink);color:var(--bg);padding:60px 20px 30px;margin-top:60px;border-top:3px solid var(--red)}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:40px;max-width:1400px;margin:0 auto}
+@media(min-width:800px){.foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.foot-brand h4{font-family:'Archivo Black',sans-serif;font-size:28px;text-transform:uppercase;margin-bottom:10px;letter-spacing:-0.02em}
+.foot-brand h4 b{color:var(--red)}
+.foot-brand p{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#999;max-width:40ch;line-height:1.6}
+.foot-col h5{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;color:var(--red)}
+.foot-col a{display:block;padding:6px 0;font-family:'Archivo Black',sans-serif;font-size:14px;text-transform:uppercase}
+.foot-col a:hover{color:var(--red)}
+.foot-legal{border-top:2px solid #222;margin-top:40px;padding-top:20px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1400px;margin-left:auto;margin-right:auto}
+.foot-pay{display:flex;gap:6px;margin-top:16px;align-items:center}
+
+/* Order complete */
+#order-complete{
+  position:fixed;inset:0;background:var(--ink);color:var(--bg);z-index:100;
+  display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center;
+}
+#order-complete.show{display:flex}
+#order-complete .tick{
+  width:120px;height:120px;border:4px solid var(--red);
+  display:flex;align-items:center;justify-content:center;margin-bottom:32px;
+  animation:pop .5s cubic-bezier(.2,1.5,.3,1);background:var(--red);
+}
+#order-complete .tick svg{width:56px;height:56px;color:var(--ink)}
+#order-complete h2{font-family:'Archivo Black',sans-serif;font-size:64px;line-height:0.9;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:12px}
+#order-complete h2 em{font-style:normal;color:var(--red)}
+#order-complete p{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#999}
+@keyframes pop{0%{transform:scale(0) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:calc(20px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--red);color:var(--ink);padding:14px 24px;
+  font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;
+  z-index:60;opacity:0;transition:all .25s;border:2px solid var(--ink);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Pay logos */
+.pay-logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:28px;padding:0 10px;background:#fff;color:#000;
+  font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.05em;
+  border:2px solid var(--ink);
+}
+.pay-logo.visa{color:#1A1F71;background:#fff}
+.pay-logo.mc{color:#EB001B;background:#fff}
+.pay-logo.apple{background:#000;color:#fff;border-color:#000}
+.pay-logo.gpay{background:#fff;color:#5F6368}
+footer .pay-logo{border-color:#333}
+
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <button id="ham" aria-label="Menu" onclick="toggleMobNav()">
+    <span></span><span></span><span></span>
+  </button>
+  <a id="logo" href="#" onclick="goTo('home',event)" style="display:flex;align-items:center"><img src="imgs/logo.png" alt="Rootlee" style="height:36px;width:auto;display:block;mix-blend-mode:multiply"></a>
+  <nav class="nav-desk">
+    <a id="nav-home" href="#" onclick="goTo('home',event)">Home</a>
+    <a id="nav-shop" href="#" onclick="goTo('shop',event)">Shop</a>
+    <a id="nav-contact" href="#" onclick="goTo('contact',event)">Contact</a>
+  </nav>
+  <div class="hdr-right">
+    <button id="cart-btn" onclick="goTo('cart')">Cart <span id="cart-count">0</span></button>
+  </div>
+</header>
+
+<nav id="mob-nav">
+  <a id="mn-home" href="#" onclick="goTo('home',event)">Home</a>
+  <a id="mn-shop" href="#" onclick="goTo('shop',event)">Shop</a>
+  <a id="mn-contact" href="#" onclick="goTo('contact',event)">Contact</a>
+  <div class="legal">
+    <a id="mn-privacy" href="#" onclick="goTo('privacy',event)">Privacy</a>
+    <a id="mn-terms" href="#" onclick="goTo('terms',event)">Terms of Sale</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<main id="page-home" class="page active">
+  <div class="ticker">
+    <div class="inner">
+      <span>☎ +18333232668</span><span>◆</span>
+      <span>FREE SHIPPING WORLDWIDE</span><span>◆</span>
+      <span>✉ support@rootlee-garden.com</span><span>◆</span>
+      <span>30-DAY RETURNS</span><span>◆</span>
+      <span>USPS DELIVERY 7-10 DAYS</span><span>◆</span>
+      <span>☎ +18333232668</span><span>◆</span>
+      <span>FREE SHIPPING WORLDWIDE</span><span>◆</span>
+      <span>✉ support@rootlee-garden.com</span><span>◆</span>
+      <span>30-DAY RETURNS</span><span>◆</span>
+      <span>USPS DELIVERY 7-10 DAYS</span><span>◆</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span>VOL.04 — TRAINING TOOLS</span>
+        <span>04.2026</span>
+      </div>
+      <h1>TRAIN<br>AGAINST<br><span class="sl">NOTHING</span> <em>BUT</em><br>YOURSELF.</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-copy">Resistance tools and home-gym gear built for repetition. No plastic plates, no gimmicks, no seasonal colors. Ships in a box that fits under your bench.</p>
+          <div class="hero-ctas" style="margin-top:24px">
+            <a href="#" onclick="goTo('shop',event)" class="btn-primary">Shop the rack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a href="#" onclick="goTo('product',event)" class="btn-ghost">The manifesto</a>
+          </div>
+        </div>
+        <div class="hero-vis" id="hero-vis" style="background-image:url('imgs/hero.png');background-size:cover;background-position:center">
+          <div class="bignum">01</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="usps">
+    <div><div class="t">FREE<br>WORLDWIDE</div><div class="s">No threshold</div></div>
+    <div><div class="t">30-DAY<br>RETURNS</div><div class="s">No questions</div></div>
+    <div><div class="t">BUILT<br>FOR REPS</div><div class="s">Tested to 100k</div></div>
+    <div><div class="t">NO<br>SUBSCRIPTIONS</div><div class="s">Buy once, train forever</div></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="color:var(--red);margin-bottom:10px">▸ THE RANGE — TOP PICKS</div>
+        <h2>BUILT TO<br>LAST SEASONS.</h2>
+      </div>
+      <div class="idx">001 / 008</div>
+    </div>
+    <div id="featured-grid" class="pg"></div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat"><div class="n">100K+</div><div class="l">Reps tested</div></div>
+      <div class="stat"><div class="n">48H</div><div class="l">Ship time</div></div>
+      <div class="stat"><div class="n">30D</div><div class="l">Return window</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Subscriptions</div></div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="eyebrow" style="color:var(--red);margin-bottom:20px">▸ THE MANIFESTO</div>
+    <h2>GEAR IS NOT A <mark>PERSONALITY</mark>. IT IS A TOOL. A BAND IS NOT AN OUTFIT. A KETTLEBELL IS NOT A MOOD. WE BUILD HARDWARE FOR REPETITIONS — YOURS.</h2>
+  </section>
+</main>
+
+<!-- SHOP -->
+<main id="page-shop" class="page">
+  <section class="shop-hero">
+    <div class="w">
+      <div class="mono" style="color:var(--red);margin-bottom:14px">▸ CATALOG — 008 UNITS</div>
+      <h1>THE<br>FULL <em>RACK</em>.</h1>
+      <p>Eight tools. Built, weighed, numbered. Filter below or scroll the list.</p>
+    </div>
+  </section>
+  <div class="shop-filters">
+    <button class="chip active">ALL 008</button>
+    <button class="chip">BANDS</button>
+    <button class="chip">KETTLES</button>
+    <button class="chip">MATS</button>
+    <button class="chip">ACCESSORIES</button>
+    <button class="chip">RECOVERY</button>
+  </div>
+  <div class="section" style="padding-top:32px">
+    <div id="shop-grid" class="pg"></div>
+  </div>
+</main>
+
+<!-- PRODUCT -->
+<main id="page-product" class="page">
+  <div class="pdp">
+    <div class="pdp-grid">
+      <div class="pdp-gallery">
+        <div id="pd-main"><div class="bignum">01</div><div class="lbl">PRODUCT IMAGE — hero angle</div></div>
+        <div id="pd-thumbs"></div>
+      </div>
+      <div class="pdp-info">
+        <div id="pd-breadcrumb"><a href="#" onclick="goTo('home',event)">HOME</a> / <a href="#" onclick="goTo('shop',event)">SHOP</a> / <span id="pd-crumb-last">PRODUCT</span></div>
+        <div class="pd-tag" id="pd-cat">CATEGORY</div>
+        <h1 id="pd-name">PRODUCT</h1>
+        <div class="pd-prices">
+          <span id="pd-price">$0.00</span>
+          <span id="pd-old"></span>
+          <span id="pd-save"></span>
+        </div>
+        <p class="pd-desc" id="pd-desc">Product description.</p>
+
+        <div class="pd-qty">
+          <span>QTY</span>
+          <div class="qty-ctrl">
+            <button id="qty-minus" onclick="chQty(-1)">−</button>
+            <span id="det-qty">1</span>
+            <button id="qty-plus" onclick="chQty(1)">+</button>
+          </div>
+        </div>
+
+        <button id="pd-add-btn" onclick="addToCart()">ADD TO CART — <span id="pd-add-price">$0.00</span></button>
+        <!-- POST_BUTTON_PLACEHOLDER -->
+        <div id="pd-post"></div>
+
+        <div id="pd-pay-logos">
+          <span class="ph">Secure checkout:</span>
+          <!-- PAY_HTML_PLACEHOLDER -->
+          <svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink)"><rect width="68" height="38" fill="#000"/><text x="34" y="24" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial">Apple Pay</text></svg><svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="68" height="38" fill="#fff"/><text x="34" y="24" text-anchor="middle" font-size="12" font-family="Arial"><tspan fill="#4285F4">G</tspan><tspan fill="#555">Pay</tspan></text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#1A1F71"/><text x="30" y="25" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold" font-style="italic" font-family="Georgia">VISA</text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#fff"/><circle cx="23" cy="19" r="11" fill="#EB001B"/><circle cx="37" cy="19" r="11" fill="#F79E1B"/><ellipse cx="30" cy="19" rx="4" ry="11" fill="#FF5F00"/></svg>
+        </div>
+
+        <div class="pd-usps" style="display:flex;gap:0;margin:24px 0;border:2px solid var(--ink);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">
+          <span style="flex:1;padding:14px;border-right:2px solid var(--ink);text-align:center">🔒 SECURE PAYMENT</span>
+          <span style="flex:1;padding:14px;border-right:2px solid var(--ink);text-align:center">🚚 FREE SHIPPING</span>
+          <span style="flex:1;padding:14px;text-align:center">↻ 30-DAY RETURN</span>
+        </div>
+
+        <div class="pd-details">
+          <details open><summary>DETAILS</summary><p id="pd-details-text">Product details.</p></details>
+          <details><summary>SHIPPING</summary><p>Free shipping on all orders. Delivered in 7–10 business days via USPS. Tracking number sent by email once shipped.</p></details>
+          <details><summary>RETURNS</summary><p>Return within 30 days of receipt. Item must be unused and in original packaging. Return shipping at customer's expense.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="border-top:2px solid var(--ink);margin-top:0">
+    <div class="section-head">
+      <div><div class="eyebrow" style="color:var(--red);margin-bottom:10px">▸ COMPANION UNITS</div><h2>PAIR IT UP.</h2></div>
+    </div>
+    <div id="related-grid" class="pg"></div>
+  </section>
+</main>
+
+<!-- CART -->
+<main id="page-cart" class="page">
+  <div class="cart-wrap">
+    <div class="eyebrow" style="color:var(--red);margin-bottom:10px">▸ CART</div>
+    <h1>YOUR <em style="font-style:normal;color:var(--red)">RACK</em>.</h1>
+    <div class="sub">Review units. Shipping is free.</div>
+    <div id="cart-grid"></div>
+    <div class="cart-summary" id="cart-summary" style="display:none">
+      <div class="line"><span>Subtotal</span><span id="c-sub">$0.00</span></div>
+      <div class="line"><span>Shipping</span><span>FREE</span></div>
+      <div class="line total"><span>Total</span><span id="c-tot">$0.00</span></div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="goTo('checkout')">CHECKOUT →</button>
+    </div>
+  </div>
+</main>
+
+<!-- CHECKOUT -->
+<main id="page-checkout" class="page">
+  <div class="co-wrap">
+    <div class="co-progress">
+      <span class="on">SHOPPING CART</span><span>›</span>
+      <span class="on cur">CHECKOUT</span><span>›</span>
+      <span>ORDER COMPLETE</span>
+    </div>
+    <div class="co-grid">
+      <div>
+        <div class="co-section">
+          <h3>CONTACT</h3>
+          <div class="field"><label>Email</label><input type="email" placeholder="you@mail.com"></div>
+        </div>
+        <div class="co-section">
+          <h3>SHIPPING</h3>
+          <div class="fr">
+            <div class="field"><label>First name</label><input></div>
+            <div class="field"><label>Last name</label><input></div>
+          </div>
+          <div class="field"><label>Address</label><input></div>
+          <div class="fr">
+            <div class="field"><label>City</label><input></div>
+            <div class="field"><label>ZIP</label><input></div>
+          </div>
+          <div class="fr">
+            <div class="field"><label>Country</label>
+              <select id="co-country" onchange="handleCountry(this)">
+                <option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option><option value="FR">France</option><option value="DE">Germany</option><option value="IT">Italy</option><option value="ES">Spain</option><option value="BE">Belgium</option><option value="NL">Netherlands</option><option value="CH">Switzerland</option><option value="AT">Austria</option><option value="PT">Portugal</option><option value="SE">Sweden</option><option value="NO">Norway</option><option value="DK">Denmark</option><option value="FI">Finland</option><option value="PL">Poland</option><option value="CZ">Czech Republic</option><option value="RO">Romania</option><option value="HU">Hungary</option><option value="GR">Greece</option><option value="IE">Ireland</option><option value="NZ">New Zealand</option><option value="JP">Japan</option><option value="KR">South Korea</option><option value="SG">Singapore</option><option value="AE">United Arab Emirates</option><option value="SA">Saudi Arabia</option><option value="ZA">South Africa</option><option value="BR">Brazil</option><option value="MX">Mexico</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="MA">Morocco</option><option value="DZ">Algeria</option><option value="TN">Tunisia</option><option value="SN">Senegal</option><option value="NG">Nigeria</option><option value="KE">Kenya</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field"><label>State / Region</label>
+              <select id="co-state"><option>—</option></select>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px">▸ Have a coupon? <a id="coupon-lnk" style="color:var(--red);text-decoration:underline;cursor:pointer">Click here to enter your code</a></p>
+        <div id="coupon-panel" class="coupon" style="display:none;margin:8px 0 20px">
+          <input id="coupon-input" placeholder="COUPON CODE">
+          <button id="coupon-apply">APPLY</button>
+        </div>
+        <p id="coupon-msg" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin:0 0 16px;min-height:1em"></p>
+
+        <div class="co-section">
+          <h3>PAYMENT</h3>
+          <div id="co-pay-logos">
+            <!-- PAY_HTML_PLACEHOLDER -->
+            <svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink)"><rect width="68" height="38" fill="#000"/><text x="34" y="24" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial">Apple Pay</text></svg><svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="68" height="38" fill="#fff"/><text x="34" y="24" text-anchor="middle" font-size="12" font-family="Arial"><tspan fill="#4285F4">G</tspan><tspan fill="#555">Pay</tspan></text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#1A1F71"/><text x="30" y="25" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold" font-style="italic" font-family="Georgia">VISA</text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#fff"/><circle cx="23" cy="19" r="11" fill="#EB001B"/><circle cx="37" cy="19" r="11" fill="#F79E1B"/><ellipse cx="30" cy="19" rx="4" ry="11" fill="#FF5F00"/></svg>
+          </div>
+          <div class="field"><label>Card number</label><input id="cc-num" placeholder="1234 1234 1234 1234" inputmode="numeric"></div>
+          <div class="fr">
+            <div class="field"><label>Expiration</label><input id="cc-exp" placeholder="MM / YY"></div>
+            <div class="field"><label>CVV</label><input id="cc-cvv" placeholder="123" inputmode="numeric"></div>
+          </div>
+        </div>
+
+        <div class="co-section">
+          <h3>ORDER NOTES <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.08em;font-weight:400">(OPTIONAL)</span></h3>
+          <div class="field"><textarea placeholder="Delivery instructions, special requests..." style="width:100%;padding:14px;border:2px solid var(--ink);background:var(--bg);font-size:14px;font-family:'Space Mono',monospace;min-height:80px;resize:vertical"></textarea></div>
+        </div>
+      </div>
+
+      <div class="co-summary" id="co-summary">
+        <h4>▸ ORDER SUMMARY</h4>
+        <div id="co-items"></div>
+        <div class="line"><span>Subtotal</span><span id="co-sub">$0.00</span></div>
+        <div class="line"><span>Shipping</span><span>FREE</span></div>
+        <div class="line total"><span>TOTAL</span><span id="co-tot">$0.00</span></div>
+
+        <div class="tc-row">
+          <input type="checkbox" id="tc-checkbox" onchange="togglePlace()">
+          <p id="tc-text">I AM 18 YEARS OR OLDER AND AGREE TO THE <a id="tc-terms-lnk" href="#" onclick="goTo('terms',event)" style="color:var(--red);text-decoration:underline;cursor:pointer">TERMS &amp; CONDITIONS</a> AND <a id="tc-priv-lnk" href="#" onclick="goTo('privacy',event)" style="color:var(--red);text-decoration:underline;cursor:pointer">PRIVACY POLICY</a> EXPLAINING THAT BY PLACING AN ORDER, PRODUCT DELIVERY IS FREE (FREE S&amp;H), YOU WILL NOT BE ENROLLED IN ANY TYPE OF CONTINUITY PROGRAM BY ORDERING SAID OPTION FROM THIS WEBSITE. THE CHARGES WILL APPEAR ON YOUR BILLING STATEMENT AS <strong style="color:var(--red)">bingo-rootleegarden</strong>. DELIVERY IS VIA USPS AND TAKES BETWEEN 7 BUSINESS DAYS FROM THE ORDER PROCESSING DATE.</p>
+        </div>
+
+        <button id="place-order-btn" disabled onclick="placeOrder()">🔒 PLACE ORDER →</button>
+        <div style="margin-top:16px;padding:14px;background:#111;border:2px solid #333;font-family:'Space Mono',monospace;font-size:10px;color:#CCC;line-height:1.7;letter-spacing:0.04em">
+          <strong style="color:var(--red);display:block;margin-bottom:6px;font-family:'Archivo Black',sans-serif;font-size:11px;letter-spacing:0.08em">▸ SECURE BILLING INFORMATION</strong>
+          THE CHARGES WILL APPEAR ON YOUR BILLING STATEMENT AS <strong style="color:var(--red)">bingo-rootleegarden</strong>. FOR ANY QUESTION CONCERNING YOUR ORDER OR A QUESTION CONCERNING ONE OF OUR PRODUCTS DO NOT HESITATE TO CONTACT OUR CUSTOMER SERVICE BY EMAIL AT <strong style="color:var(--red)">support@rootlee-garden.com</strong> OR BY FILLING OUR CONTACT FORM.<br><br>
+          WE'RE OPEN FROM MONDAY TO SATURDAY, 9AM-7PM EST TIME.
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CONTACT -->
+<main id="page-contact" class="page">
+  <div class="text-page">
+    <div class="eyebrow" style="color:var(--red);margin-bottom:12px">▸ CONTACT</div>
+    <h1>TALK TO<br>THE <em>CREW</em>.</h1>
+    <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Direct line to the warehouse. Replies in under 24h.</p>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="eyebrow">EMAIL</div><strong>support@rootlee-garden.com</strong></div>
+      <div class="contact-card"><div class="eyebrow">PHONE</div><strong>+18333232668</strong></div>
+      <div class="contact-card"><div class="eyebrow">ADDRESS</div><strong>1209 MOUNTAIN ROAD PL NE STE N, ALBUQUERQUE, NM 87110</strong></div>
+    </div>
+  
+    <form id="contact-form" onsubmit="event.preventDefault();alert('THANK YOU! WE WILL REPLY WITHIN ONE WORKING DAY.');this.reset();" style="margin-top:40px;max-width:640px">
+      <div class="eyebrow" style="margin-bottom:16px">&gt;&gt; OR SEND A MESSAGE</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div><label style="display:block;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:0.1em;margin-bottom:8px">NAME</label><input type="text" name="name" required style="width:100%;padding:14px 16px;border:2px solid var(--ink);font-family:'Space Mono',monospace;font-size:14px;background:#fff"></div>
+        <div><label style="display:block;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:0.1em;margin-bottom:8px">EMAIL</label><input type="email" name="email" required style="width:100%;padding:14px 16px;border:2px solid var(--ink);font-family:'Space Mono',monospace;font-size:14px;background:#fff"></div>
+      </div>
+      <div style="margin-bottom:16px"><label style="display:block;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:0.1em;margin-bottom:8px">MESSAGE</label><textarea name="message" rows="5" required style="width:100%;padding:14px 16px;border:2px solid var(--ink);font-family:'Space Mono',monospace;font-size:14px;background:#fff;resize:vertical"></textarea></div>
+      <button type="submit" class="btn-primary" style="border:2px solid var(--ink);padding:14px 32px;background:var(--red);color:#fff;font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer">SEND MESSAGE &rarr;</button>
+    </form>
+  </div>
+</main>
+
+<!-- PRIVACY -->
+<main id="page-privacy" class="page">
+  <div class="text-page">
+    <div class="eyebrow" style="color:var(--red);margin-bottom:12px">▸ LEGAL</div>
+    <h1>PRIVACY<br>POLICY.</h1>
+    <div id="privacy-content">
+<p><strong>Privacy Policy for BINGO LLC</strong> (referred to hereafter as "the Website")</p>
+<p>Please note: The Website privacy policy changes from time to time and changes are effective upon posting. Please check back frequently for updates as it is your sole responsibility to be aware of changes.</p>
+<p>If you do not agree with the terms of this privacy policy please do not provide any information to the Website or use any of the services or products offered or provided on any of the websites referred to in this privacy policy.</p>
+<h2>COLLECTION OF INFORMATION</h2>
+<p><strong>1.1 SURVEY INFORMATION</strong><br>The Website collects information from individuals by various methods, including when an individual voluntarily completes a survey, order form, or a registration page. The Website may ask an individual to provide name, email address, street address, zip code, telephone numbers, birth date, gender, and other information (together, "Survey Information"). Completing the Surveys is completely voluntary.</p>
+<p><strong>1.2 OTHER INFORMATION</strong><br>Other occasions when the Website obtains information from individuals include (1) when an individual is making a claim for a prize or seeking to redeem an incentive, (2) when an individual requests assistance through customer service, and (3) when an individual voluntarily subscribes to a service or newsletter on the Website.</p>
+<p><strong>1.3 COOKIES, WEB BEACONS, AND OTHER INFO COLLECTED USING TECHNOLOGY</strong><br>The Website currently uses cookie and web beacon technology to associate certain Internet-related information about an individual with information about the individual in our database.</p>
+<p><strong>(A) COOKIES</strong> — A cookie is a small amount of data stored on the hard drive of the individual's computer that allows the Website to identify the individual with his or her corresponding data.</p>
+<p><strong>(B) WEB BEACONS</strong> — A web beacon is programming code that can be used to display an image on a web page, but can also be used to transfer an individual's unique user identification to a database.</p>
+<p><strong>(C) NEW TECHNOLOGY</strong> — The use of technology on the Internet, including cookies and web beacons, is rapidly evolving.</p>
+<p><strong>1.4 OUTSIDE INFORMATION</strong><br>The Website may receive information about individuals from third parties or from other sources of information outside of the Website including information located in public databases.</p>
+<p><strong>1.5 INDIVIDUAL INFORMATION</strong><br>As used herein, Individual Information means Survey Information, Third Party List Information, Other Information, Technology Information, and Outside Information.</p>
+<p><strong>1.6 NO INFORMATION COLLECTED FROM CHILDREN</strong><br>The Website will never knowingly collect any personal information about children under the age of 13. The Website has designed this policy in order to comply with the Children's Online Privacy Protection Act ("COPPA").</p>
+<p><strong>1.7 CREDIT CARD INFORMATION</strong><br>The Website may in certain cases collect credit card numbers and related information when an individual places an order. When submitted, such information is encrypted and protected with SSL encryption software.</p>
+<h2>USE OF INDIVIDUAL INFORMATION</h2>
+<p><strong>2.1 DISCRETION TO USE INFORMATION</strong><br>The company may use individual information for any legally permissible purpose. We do not sell or share any of our customer's information.</p>
+<p><strong>2.2 EMAIL</strong><br>The Website uses Individual Information to provide promotional offers by email to individuals.</p>
+<p><strong>2.3 TARGETED ADVERTISING</strong><br>The Website uses Individual Information to target advertising to an individual.</p>
+<p><strong>2.4 USE OF TECHNOLOGY INFORMATION</strong><br>The Website uses Technology Information to match a person's Survey Information to other categories of Individual Information to make and improve profiles.</p>
+<p><strong>2.5 PROFILES OF INDIVIDUALS</strong><br>The Website uses Individual Information to make a profile of an individual.</p>
+<p><strong>2.6 STORAGE OF INDIVIDUAL INFORMATION</strong><br>The Website stores the Individual Information in a database on the Website's computers, protected by security measures such as firewall.</p>
+<h2>DISSEMINATION OF INDIVIDUAL INFORMATION</h2>
+<p><strong>3.1 ORDER FULFILLMENT</strong><br>The Website will transfer Individual Information to third parties when necessary to provide a product or service that a person orders.</p>
+<p><strong>3.2 LEGAL PROCESS</strong><br>The Website may disclose Individual Information to respond to subpoenas, court orders, and other legal processes.</p>
+<p><strong>3.3 SUMMARY DATA</strong><br>We do not sell or share any of our customer's information.</p>
+<p><strong>3.4 ACCESS</strong><br>Individuals have access to their Individual Information collected to correct, amend, or delete such information.</p>
+<h2>PRIVACY PRACTICES OF THIRD PARTIES</h2>
+<p><strong>4.1 ADVERTISER COOKIES AND WEB BEACONS</strong><br>Advertising agencies, advertising networks, and other companies who place advertisements on the Websites may use their own cookies, web beacons, and other technology.</p>
+<p><strong>4.2 LINKS</strong><br>The Websites and email messages sometimes contain hypertext links to the web sites of third parties. The Website is not responsible for the privacy practices or the content of such other web sites.</p>
+<h2>UNSUBSCRIBE PROCEDURES</h2>
+<p>If you wish to discontinue receiving email messages from the Website please inform us by contacting customer service using the information at the bottom of this document.</p>
+<p>For more information about protecting your privacy, you may wish to visit: <strong>www.ftc.gov</strong></p>
+<h2>CONTACT INFORMATION</h2>
+<p><strong>BINGO LLC</strong><br>1209 MOUNTAIN ROAD PL NE STE N, ALBUQUERQUE, NM 87110<br>Support Telephone: +18333232668<br>Support Email: support@rootlee-garden.com</p>
+    </div>
+  </div>
+</main>
+
+<!-- TERMS -->
+<main id="page-terms" class="page">
+  <div class="text-page">
+    <div class="eyebrow" style="color:var(--red);margin-bottom:12px">▸ LEGAL</div>
+    <h1>TERMS OF<br><em>SALE</em>.</h1>
+    <div id="terms-content">
+<h2>USER AGREEMENT</h2>
+<p>You must read and agree to these Terms and Conditions before ordering from <strong>BINGO LLC</strong>. By placing an order, You agree to be bound by the following Terms and Conditions.</p>
+<p>This is a binding agreement between You, the person agreeing to the terms contained in this document ("I", "You", "Your" or "Customer"), and BINGO LLC, the owner and administrator of this Website ("Our", "Us", or "Company"). These terms govern Your use of and access to this Website and any and all of its sub-pages (collectively, the "Website").</p>
+<h2>AVAILABLE PRODUCTS</h2>
+<table style="width:100%;border-collapse:collapse;margin:14px 0;border:2px solid var(--ink)">
+<tr><th style="padding:10px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--red);text-align:left;font-family:'Archivo Black',sans-serif;text-transform:uppercase">Product</th><th style="padding:10px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--red);text-align:left;font-family:'Archivo Black',sans-serif;text-transform:uppercase">Price</th></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_1]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_1]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_2]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_2]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_3]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_3]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_4]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_4]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_5]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_5]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_6]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_6]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_7]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_7]</td></tr>
+<tr><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace;text-transform:uppercase">[PRODUCT_8]</td><td style="padding:10px 14px;border:2px solid var(--ink);font-family:'Space Mono',monospace">$[PRICE_8]</td></tr>
+</table>
+<p>Terms: One-time purchase. You will receive an order confirmation by email after each purchase.</p>
+<h2>ACCEPTANCE OF TERMS OF USE</h2>
+<p>By using, visiting, or browsing the Website, as well as placing an order with <strong>BINGO LLC</strong> through the Website, You accept, without limitation or qualification, these Terms of Use and agree to the terms of Our Privacy Policy. If You do not agree to be bound by these Terms of Use and Privacy Policy, You should exit the Website immediately. By accessing, using or ordering products through the Website, You affirm that You have read this Agreement and understand, agree, and consent to all Terms contained herein.</p>
+<p>These Terms of Use constitute the entire agreement between <strong>BINGO LLC</strong> and You, and supersede all prior or contemporaneous agreements, representations, warranties, and understandings with respect to the Website. You manifest Your agreement to the Terms in this document by any act demonstrating Your assent thereto, including clicking any button containing the words "I Agree", "Place My Order", "Submit" or similar syntax, or by merely accessing the Website.</p>
+<h2>CREDIT CARD DESCRIPTOR</h2>
+<p>By ordering products from us, you authorize us to charge your credit card accordingly (once). This authorization will be automatically removed once the order is completed and your credit card information will need to be re-entered for future orders. Please note that the descriptor that appears on your credit card statement will appear as <strong>bingo-rootleegarden</strong>. If you have any questions regarding your credit card statement, you should call our customer service department at +18333232668.</p>
+<h2>DELIVERY COST</h2>
+<p>Deliveries are free worldwide (free S&amp;H). Shipments are tracked, and the tracking number is sent by email to each order as soon as it is shipped. Shipping within 7 days with USPS.</p>
+<h2>SHIPPING TERMS</h2>
+<p>We ship all our products via USPS. Delivery takes 7 to 10 business days from the order processing date. Please be advised that shipments are not sent on Saturdays, Sundays, or any Holidays. <strong>BINGO LLC</strong> does not guarantee specific arrival dates or times and does not refund or credit delivery or processing charges for any shipments via USPS. You will receive a tracking number by email once your order has been shipped.</p>
+<h2>REFUND POLICY</h2>
+<p>We refund all cases of fraud and unauthorized transactions, including shipping and handling charges. Call +18333232668 to obtain a refund. Additional refunds are issued at the discretion of the company. Customers are restricted to receiving a single refund per product ordered. Repetitive refunds are not permitted unless the product, as delivered to you, is defective. We reserve the right to refuse a refund to any customer who repeatedly requests refunds or who, in our judgment, requests refunds in bad faith.</p>
+<p>In order to process your refund, you must supply us with your name and delivery address. We will credit any returned opened or unopened product if the received package is post-marked within 30 days of the order received date. Refunds will be issued to customer credit card within 3 business days. No returns are credited after 30 days of the received date.</p>
+<h2>RETURN POLICY</h2>
+<p>To obtain your refund, contact customer service by phone and obtain an RMA (Return Merchandise Authorization) number to place on your package. Write this number on the outside of the shipping package, and send the product back to our fulfillment center within 30 days from receipt of the order. You pay for return shipping.</p>
+<p><strong>Return Address:</strong><br>Fulfillment Box USA — Attn: 11815 Technology Ln #300, Fishers, IN 46038<br>Email: usindiana@fulfillment-box.com</p>
+<h2>LIMITATION OF LIABILITY AND DISCLAIMER OF WARRANTY</h2>
+<p>THE MATERIALS AND PRODUCTS CONTAINED AND OFFERED ON THE WEBSITE ARE PROVIDED "AS IS" AND WITHOUT WARRANTIES OF ANY KIND EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMISSIBLE PURSUANT TO APPLICABLE LAW, <strong>BINGO LLC</strong> DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR OTHER VIOLATIONS OF RIGHTS. IN NO EVENT SHALL <strong>BINGO LLC</strong> OR ITS OFFICERS, DIRECTORS, SHAREHOLDERS, EMPLOYEES, INDEPENDENT CONTRACTORS, TELECOMMUNICATIONS PROVIDERS, AND AGENTS BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL, OR PUNITIVE DAMAGES, UNDER ANY CAUSE OF ACTION WHATSOEVER INCLUDING, BUT NOT LIMITED TO, CONTRACT, TORT, STRICT LIABILITY, WARRANTY, OR OTHERWISE. IN THE EVENT THAT <strong>BINGO LLC</strong> IS FOUND LIABLE FOR ANY DAMAGES, <strong>BINGO LLC</strong>'S TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT PAID BY THE CUSTOMER FOR THE PRODUCTS GIVING RISE TO THE CLAIM.</p>
+<h2>MODIFICATIONS TO THE TERMS OF USE</h2>
+<p><strong>BINGO LLC</strong> reserves the right to change or update these Terms of Use at any time. Any changes or updates will be effective immediately upon posting to the Website. Your continued use of the Website following the posting of changes or updates constitutes Your acceptance of such changes or updates.</p>
+<h2>GOVERNING LAW</h2>
+<p>These Terms of Use shall be governed by and construed in accordance with the laws of the State of Michigan, without regard to its conflict of law principles. Any disputes arising out of or related to these Terms of Use shall be subject to the exclusive jurisdiction of the state and federal courts located in Detroit, Michigan.</p>
+<h2>SEVERABILITY</h2>
+<p>If any provision of these Terms of Use is found to be invalid, illegal, or unenforceable, the remaining provisions shall remain in full force and effect.</p>
+<h2>CONTACT INFORMATION</h2>
+<p>For any questions or concerns regarding these Terms of Use, please contact <strong>BINGO LLC</strong> Customer Service:</p>
+<p>Email: support@rootlee-garden.com — Phone: +18333232668<br>1209 MOUNTAIN ROAD PL NE STE N, ALBUQUERQUE, NM 87110</p>
+<p>Thank you for shopping with <strong>BINGO LLC</strong></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="imgs/logo.png" alt="Rootlee" style="height:32px;width:auto;display:block;margin-bottom:12px;filter:invert(1)">
+      <p>[BRAND_TAGLINE_FOOTER]</p>
+      <div class="foot-pay">
+        <!-- PAY_HTML_PLACEHOLDER -->
+        <svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink)"><rect width="68" height="38" fill="#000"/><text x="34" y="24" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial">Apple Pay</text></svg><svg viewBox="0 0 68 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="68" height="38" fill="#fff"/><text x="34" y="24" text-anchor="middle" font-size="12" font-family="Arial"><tspan fill="#4285F4">G</tspan><tspan fill="#555">Pay</tspan></text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#1A1F71"/><text x="30" y="25" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold" font-style="italic" font-family="Georgia">VISA</text></svg><svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" style="height:28px;border:2px solid var(--ink);margin-left:8px"><rect width="60" height="38" fill="#fff"/><circle cx="23" cy="19" r="11" fill="#EB001B"/><circle cx="37" cy="19" r="11" fill="#F79E1B"/><ellipse cx="30" cy="19" rx="4" ry="11" fill="#FF5F00"/></svg>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>SHOP</h5>
+      <a id="fl-shop" href="#" onclick="goTo('shop',event)">ALL PRODUCTS</a>
+      <a id="fl-home" href="#" onclick="goTo('home',event)">HOME</a>
+    </div>
+    <div class="foot-col">
+      <h5>LEGAL</h5>
+      <a id="fl-privacy" href="#" onclick="goTo('privacy',event)">PRIVACY POLICY</a>
+      <a id="fl-terms" href="#" onclick="goTo('terms',event)">TERMS OF SALE</a>
+      <a id="fl-contact" href="#" onclick="goTo('contact',event)">CONTACT US</a>
+    </div>
+    <div class="foot-col">
+      <h5>BINGO LLC</h5>
+      <a style="cursor:default">☎ +18333232668</a>
+      <a style="cursor:default">✉ support@rootlee-garden.com</a>
+      <a style="cursor:default">▸ 1209 MOUNTAIN ROAD PL NE STE N, ALBUQUERQUE, NM 87110</a>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <div>© 2026 BINGO LLC. ALL RIGHTS RESERVED.</div>
+    <div>🔒 SECURE SSL CHECKOUT · USPS 7-10 DAYS</div>
+  </div>
+</footer>
+
+<div id="order-complete">
+  <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+  <div class="eyebrow" style="color:var(--red);margin-bottom:12px">▸ CONFIRMED</div>
+  <h2>ORDER <em>PLACED</em>.</h2>
+  <p>ORDER NUMBER: <strong id="confirm-num" style="color:var(--red)">#000000</strong></p>
+  <p>CONFIRMATION ON THE WAY TO YOUR INBOX.</p>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ⚠️ REMPLACER les 8 produits par le JSON Colin lors de chaque bankpage */
+/* ⚠️ Images : URL absolue HTTPS (wsrv.nl / ImgBB / GitHub raw) OU relative /pN.png */
+/* ⚠️ Champ 'details' OBLIGATOIRE (compliance bancaire) */
+/* ⚠️ Produits triés par prix CROISSANT (règle compliance) */
+var PRODUCTS = [
+ {id:'p1',name:'Stainless Steel Pruning Shears',cat:'Cutting',sub:'Bypass blade, ergonomic grip.',price:7.99,
+  desc:'Bypass pruning shears with stainless steel blade and ergonomic green grip for clean cuts.',sku:'001',short:'PRUNING\nSHEARS',bd:'BYPASS · 8.5 IN',
+  details:'<strong>Material:</strong> Stainless steel blade, TPR ergonomic handle<br><br><strong>Length:</strong> 21 cm / 8.5 in<br><br><strong>Package Includes:</strong> 1x Pruning shears, safety lock<br><br><strong>Care Instructions:</strong> Wipe blade after use. Oil pivot monthly.<br><br><strong>Best For:</strong> Roses, stems, light branches, herb harvesting.',
+  img:'imgs/p1.png'},
+ {id:'p2',name:'Garden Hand Trowel',cat:'Digging',sub:'Solid wood handle, oil finish.',price:14.99,
+  desc:'Classic hand trowel with oil-finished wood handle and forged steel head.',sku:'002',short:'HAND\nTROWEL',bd:'12 IN · WOOD HANDLE',
+  details:'<strong>Material:</strong> Forged steel head, FSC hardwood handle<br><br><strong>Length:</strong> 30 cm / 12 in<br><br><strong>Package Includes:</strong> 1x Hand trowel, care card<br><br><strong>Care Instructions:</strong> Wipe after each use. Oil wood once a year.<br><br><strong>Best For:</strong> Planting, transplanting, container gardening.',
+  img:'imgs/p2.png'},
+ {id:'p3',name:'Folding Saw with Wood Handle',cat:'Cutting',sub:'Hardened teeth, locking mechanism.',price:24.99,
+  desc:'Compact folding saw with hardened teeth, locking blade and hardwood handle.',sku:'003',short:'FOLDING\nSAW',bd:'180 MM · LOCKING',
+  details:'<strong>Material:</strong> Hardened steel blade, FSC hardwood handle<br><br><strong>Blade:</strong> 180 mm, triple-cut teeth<br><br><strong>Package Includes:</strong> 1x Folding saw, belt clip<br><br><strong>Care Instructions:</strong> Clean blade after use. Store folded and locked.<br><br><strong>Best For:</strong> Branches, firewood prep, trail work.',
+  img:'imgs/p3.png'},
+ {id:'p4',name:'3-Piece Hand Garden Tool Set',cat:'Digging',sub:'Trowel, weeder, cultivator.',price:29.99,
+  desc:'Complete 3-piece hand tool set with forged steel heads and wooden handles.',sku:'004',short:'3-PIECE\nSET',bd:'3 PCS · FORGED',
+  details:'<strong>Material:</strong> Forged steel heads, hardwood handles<br><br><strong>Set:</strong> 3 pieces (trowel, weeder, cultivator)<br><br><strong>Package Includes:</strong> 3x Hand tools, canvas pouch<br><br><strong>Care Instructions:</strong> Rinse after use. Dry thoroughly. Oil handles yearly.<br><br><strong>Best For:</strong> Daily garden work, weeding, planting, cultivating.',
+  img:'imgs/p4.png'},
+ {id:'p5',name:'Premium Garden Gloves',cat:'Wearables',sub:'Leather palm, breathable mesh.',price:39.99,
+  desc:'Heavy-duty gardening gloves with leather palm and breathable mesh back.',sku:'005',short:'GARDEN\nGLOVES',bd:'PAIR · LEATHER',
+  details:'<strong>Material:</strong> Full-grain leather palm, breathable polyester mesh<br><br><strong>Size:</strong> Available in one adjustable size<br><br><strong>Package Includes:</strong> 1x Pair of garden gloves<br><br><strong>Care Instructions:</strong> Brush off dirt. Leather conditioner twice a year.<br><br><strong>Best For:</strong> Pruning, weeding, handling thorny plants.',
+  img:'imgs/p5.png'},
+ {id:'p6',name:'Heavy-Duty Bypass Loppers',cat:'Cutting',sub:'Extended handles, alloy head.',price:44.99,
+  desc:'Bypass loppers with 26-inch handles and hardened alloy cutting head.',sku:'006',short:'BYPASS\nLOPPERS',bd:'26 IN · BYPASS',
+  details:'<strong>Material:</strong> Alloy steel head, aluminum handles with rubber grips<br><br><strong>Length:</strong> 66 cm / 26 in<br><br><strong>Package Includes:</strong> 1x Bypass loppers<br><br><strong>Care Instructions:</strong> Wipe head after use. Oil pivot. Store dry.<br><br><strong>Best For:</strong> Thick branches up to 35mm, fruit tree pruning.',
+  img:'imgs/p6.png'},
+ {id:'p7',name:'Telescopic Hedge Trimmer',cat:'Cutting',sub:'Aluminum pole, reach up high.',price:49.99,
+  desc:'Telescopic manual hedge trimmer extending up to 2.4 m with lightweight aluminum pole.',sku:'007',short:'TELESCOPIC\nTRIMMER',bd:'UP TO 2.4 M',
+  details:'<strong>Material:</strong> Carbon steel shear head, aluminum telescopic pole<br><br><strong>Reach:</strong> Up to 2.4 m / 8 ft<br><br><strong>Package Includes:</strong> 1x Telescopic trimmer<br><br><strong>Care Instructions:</strong> Clean blade after use. Lubricate pivot point.<br><br><strong>Best For:</strong> High hedges, ornamental trees, boundary shrubs.',
+  img:'imgs/p7.png'},
+ {id:'p8',name:'Premium Pruning Shears Kit',cat:'Accessories',sub:'Shears + leather pouch + sharpener.',price:59.99,
+  desc:'Premium pruning shears kit with blade, sharpener and hand-stitched leather pouch.',sku:'008',short:'SHEARS\nKIT',bd:'KIT · LEATHER POUCH',
+  details:'<strong>Material:</strong> Swiss steel blade, full-grain leather pouch, ceramic sharpener<br><br><strong>Length:</strong> Shears 20 cm<br><br><strong>Package Includes:</strong> 1x Shears, 1x Sharpener, 1x Leather pouch<br><br><strong>Care Instructions:</strong> Wipe blade after each use. Sharpen every 2-3 months.<br><br><strong>Best For:</strong> Heirloom gift, serious gardeners, herb farms.',
+  img:'imgs/p8.png'}
+];
+
+var state = {cart:[], currentProduct:'p1', qty:1};
+try{ var s = localStorage.getItem('bf_cart'); if(s) state.cart = JSON.parse(s); }catch(e){}
+
+function saveCart(){ try{ localStorage.setItem('bf_cart',JSON.stringify(state.cart)); }catch(e){} }
+function fmt(n){ return '$'+n.toFixed(2); }
+
+function showPage(id){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  var el = document.getElementById('page-'+id);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  var mob = document.getElementById('mob-nav'); if(mob) mob.classList.remove('open');
+}
+
+window.goTo = function(id, ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  showPage(id);
+  try{ history.pushState({page:id},'','#'+id); }catch(e){}
+  if(id==='product') renderProduct(state.currentProduct);
+  if(id==='cart') renderCart();
+  if(id==='checkout') renderCheckout();
+};
+
+window.toggleMobNav = function(){ document.getElementById('mob-nav').classList.toggle('open'); };
+
+function renderProducts(container, list){
+  var el = document.getElementById(container);
+  if(!el) return;
+  el.innerHTML = '';
+  for(var i=0;i<list.length;i++){
+    var p = list[i];
+    var div = document.createElement('div');
+    div.className = 'pcard';
+    div.innerHTML = '<div class="img" style="background:'+p.hue+'">'+(p.img?'<img src="'+p.img+'" alt="'+p.name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">':'')+'<div class="stripe"></div><div class="bignum">'+String(i+1).padStart(2,'0')+'</div></div>'+
+      '<div class="body"><div class="cat">'+p.cat+'</div>'+
+      '<h3>'+p.name+'</h3>'+
+      '<div class="price">'+fmt(p.price)+'</div></div>';
+    div.onclick = (function(id){ return function(){ state.currentProduct=id; state.qty=1; goTo('product'); }; })(p.id);
+    el.appendChild(div);
+  }
+}
+
+function renderProduct(id){
+  var idx = PRODUCTS.findIndex(function(x){return x.id===id;});
+  var p = PRODUCTS[idx] || PRODUCTS[0];
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-price').textContent = fmt(p.price);
+  document.getElementById('pd-cat').textContent = p.cat;
+  document.getElementById('pd-crumb-last').textContent = p.name;
+  document.getElementById('pd-desc').textContent = p.desc;
+  document.getElementById('det-qty').textContent = state.qty;
+  document.getElementById('pd-add-price').textContent = fmt(p.price * state.qty);
+  var detailsEl = document.getElementById('pd-details-text');
+  if(detailsEl && p.details) detailsEl.innerHTML = p.details;
+  var main = document.getElementById('pd-main');
+  main.style.background = p.hue;
+  if(p.img){
+    main.style.backgroundImage = 'url('+p.img+')';
+    main.style.backgroundSize = 'cover';
+    main.style.backgroundPosition = 'center';
+  }
+  main.querySelector('.bignum').textContent = String(idx+1).padStart(2,'0');
+  var thumbs = document.getElementById('pd-thumbs');
+  thumbs.innerHTML = '';
+  var imgList = p.imgs || (p.img ? [p.img] : []);
+  if(imgList && imgList.length > 1){
+    for(var i=0;i<imgList.length;i++){
+      var t = document.createElement('div');
+      t.className = 'thumb'+(i===0?' active':'');
+      t.style.backgroundImage = 'url('+imgList[i]+')';
+      t.style.backgroundSize = 'cover';
+      t.style.backgroundPosition = 'center';
+      thumbs.appendChild(t);
+    }
+    thumbs.style.display = '';
+  } else {
+    thumbs.style.display = 'none';
+  }
+  var related = PRODUCTS.filter(function(x){return x.id!==p.id;}).slice(0,4);
+  renderProducts('related-grid', related);
+}
+
+window.chQty = function(d){
+  state.qty = Math.max(1, state.qty + d);
+  document.getElementById('det-qty').textContent = state.qty;
+  var p = PRODUCTS.find(function(x){return x.id===state.currentProduct;});
+  document.getElementById('pd-add-price').textContent = fmt(p.price * state.qty);
+};
+
+window.addToCart = function(){
+  var id = state.currentProduct;
+  var existing = state.cart.find(function(x){return x.id===id;});
+  if(existing) existing.qty += state.qty;
+  else state.cart.push({id:id, qty:state.qty});
+  saveCart(); updateCount(); toast('ADDED TO CART');
+};
+
+function updateCount(){
+  var n=0; for(var i=0;i<state.cart.length;i++) n += state.cart[i].qty;
+  document.getElementById('cart-count').textContent = n;
+}
+
+function renderCart(){
+  var g = document.getElementById('cart-grid');
+  var sum = document.getElementById('cart-summary');
+  if(state.cart.length===0){
+    g.innerHTML = '<div class="cart-empty">◆ NO UNITS IN CART ◆<br><br><a href="#" onclick="goTo(\'shop\',event)" class="btn-primary" style="margin-top:16px">BROWSE THE RANGE →</a></div>';
+    sum.style.display='none';
+    return;
+  }
+  g.innerHTML = '';
+  var sub = 0;
+  for(var i=0;i<state.cart.length;i++){
+    var item = state.cart[i];
+    var p = PRODUCTS.find(function(x){return x.id===item.id;});
+    if(!p) continue;
+    sub += p.price * item.qty;
+    var row = document.createElement('div');
+    row.className = 'citem';
+    row.innerHTML = '<div class="ci-img" style="background:'+p.hue+';position:relative;overflow:hidden">'+(p.img?'<img src="'+p.img+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">':'')+'</div>'+
+      '<div><h4>'+p.name+'</h4><div class="ci-meta">'+p.cat+'</div>'+
+      '<div class="ci-qty"><button onclick="cartQty(\''+p.id+'\',-1)">−</button><span>'+item.qty+'</span><button onclick="cartQty(\''+p.id+'\',1)">+</button></div></div>'+
+      '<div class="ci-right"><div class="ci-price">'+fmt(p.price*item.qty)+'</div>'+
+      '<button class="ci-remove" onclick="cartRemove(\''+p.id+'\')">REMOVE</button></div>';
+    g.appendChild(row);
+  }
+  document.getElementById('c-sub').textContent = fmt(sub);
+  document.getElementById('c-tot').textContent = fmt(sub);
+  sum.style.display='block';
+}
+
+window.cartQty = function(id,d){
+  var it = state.cart.find(function(x){return x.id===id;});
+  if(!it) return;
+  it.qty = Math.max(1, it.qty+d);
+  saveCart(); updateCount(); renderCart();
+};
+window.cartRemove = function(id){
+  state.cart = state.cart.filter(function(x){return x.id!==id;});
+  saveCart(); updateCount(); renderCart();
+};
+
+function renderCheckout(){
+  var items = document.getElementById('co-items');
+  items.innerHTML = '';
+  var sub = 0;
+  for(var i=0;i<state.cart.length;i++){
+    var it = state.cart[i];
+    var p = PRODUCTS.find(function(x){return x.id===it.id;}); if(!p) continue;
+    sub += p.price * it.qty;
+    var div = document.createElement('div');
+    div.className = 'line';
+    div.innerHTML = '<span>'+p.name+' × '+it.qty+'</span><span>'+fmt(p.price*it.qty)+'</span>';
+    items.appendChild(div);
+  }
+  document.getElementById('co-sub').textContent = fmt(sub);
+  document.getElementById('co-tot').textContent = fmt(sub);
+}
+
+window.togglePlace = function(){
+  document.getElementById('place-order-btn').disabled = !document.getElementById('tc-checkbox').checked;
+};
+
+window.placeOrder = function(){
+  var oc = document.getElementById('order-complete');
+  var orderNum = '#RL-' + Math.floor(100000 + Math.random()*900000);
+  var cn = document.getElementById('confirm-num');
+  if(cn) cn.textContent = orderNum;
+  oc.classList.add('show');
+  state.cart = []; saveCart(); updateCount();
+  setTimeout(function(){ oc.classList.remove('show'); goTo('home'); }, 2800);
+};
+
+window.handleCountry = function(sel){
+ var val = sel.value;
+ var st = document.getElementById('co-state');
+ if(!st) return;
+ var REGIONS = {
+  US: {lbl:"State",r:["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"]},
+  CA: {lbl:"Province",r:["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon"]},
+  AU: {lbl:"State",r:["Australian Capital Territory","New South Wales","Northern Territory","Queensland","South Australia","Tasmania","Victoria","Western Australia"]},
+  FR: {lbl:"Region",r:["Auvergne-Rhone-Alpes","Bourgogne-Franche-Comte","Bretagne","Centre-Val de Loire","Corse","Grand Est","Hauts-de-France","Ile-de-France","Normandie","Nouvelle-Aquitaine","Occitanie","Pays de la Loire","Provence-Alpes-Cote d Azur"]},
+  DE: {lbl:"Bundesland",r:["Baden-Wurttemberg","Bavaria","Berlin","Brandenburg","Bremen","Hamburg","Hesse","Lower Saxony","Mecklenburg-Vorpommern","North Rhine-Westphalia","Rhineland-Palatinate","Saarland","Saxony","Saxony-Anhalt","Schleswig-Holstein","Thuringia"]},
+  IT: {lbl:"Regione",r:["Abruzzo","Aosta Valley","Apulia","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli Venezia Giulia","Lazio","Liguria","Lombardy","Marche","Molise","Piedmont","Sardinia","Sicily","Trentino-South Tyrol","Tuscany","Umbria","Veneto"]},
+  ES: {lbl:"Comunidad",r:["Andalusia","Aragon","Asturias","Balearic Islands","Basque Country","Canary Islands","Cantabria","Castile and Leon","Castile-La Mancha","Catalonia","Ceuta","Extremadura","Galicia","La Rioja","Madrid","Melilla","Murcia","Navarre","Valencia"]},
+  BE: {lbl:"Province",r:["Antwerp","East Flanders","West Flanders","Flemish Brabant","Walloon Brabant","Hainaut","Liege","Luxembourg","Namur","Brussels-Capital"]},
+  NL: {lbl:"Provincie",r:["Drenthe","Flevoland","Friesland","Gelderland","Groningen","Limburg","North Brabant","North Holland","Overijssel","South Holland","Utrecht","Zeeland"]},
+  CH: {lbl:"Canton",r:["Aargau","Bern","Fribourg","Geneva","Lucerne","Neuchatel","St. Gallen","Ticino","Valais","Vaud","Zurich"]},
+  AT: {lbl:"Bundesland",r:["Burgenland","Carinthia","Lower Austria","Salzburg","Styria","Tyrol","Upper Austria","Vienna","Vorarlberg"]},
+  PT: {lbl:"Distrito",r:["Aveiro","Beja","Braga","Coimbra","Faro","Lisboa","Porto","Setubal","Azores","Madeira"]},
+  SE: {lbl:"County",r:["Blekinge","Dalarna","Gotland","Halland","Skane","Stockholm","Uppsala","Vastra Gotaland"]},
+  NO: {lbl:"Fylke",r:["Agder","Innlandet","Nordland","Oslo","Rogaland","Trondelag","Vestland","Viken"]},
+  DK: {lbl:"Region",r:["Capital Region","Central Denmark","North Denmark","Southern Denmark","Zealand"]},
+  FI: {lbl:"Region",r:["Aland","Central Finland","Helsinki","Lapland","Tampere","Turku","Uusimaa"]},
+  PL: {lbl:"Voivodeship",r:["Greater Poland","Lesser Poland","Lodz","Lower Silesian","Masovian","Pomeranian","Silesian"]},
+  CZ: {lbl:"Region",r:["Central Bohemia","Liberec","Olomouc","Pardubice","Prague","South Bohemia","South Moravia"]},
+  RO: {lbl:"Judet",r:["Alba","Arad","Brasov","Bucuresti","Cluj","Constanta","Iasi","Prahova","Sibiu","Timis"]},
+  HU: {lbl:"County",r:["Budapest","Csongrad-Csanad","Gyor-Moson-Sopron","Pest","Veszprem","Zala"]},
+  GR: {lbl:"Region",r:["Attica","Central Macedonia","Crete","Epirus","Peloponnese","Thessaly"]},
+  IE: {lbl:"Province",r:["Connacht","Leinster","Munster","Ulster"]},
+  GB: {lbl:"Region",r:["East Midlands","East of England","London","North East England","North West England","Northern Ireland","Scotland","South East England","South West England","Wales","West Midlands","Yorkshire and Humber"]},
+  NZ: {lbl:"Region",r:["Auckland","Canterbury","Otago","Waikato","Wellington"]},
+  JP: {lbl:"Prefecture",r:["Aichi","Fukuoka","Hokkaido","Hyogo","Kyoto","Osaka","Saitama","Tokyo"]},
+  KR: {lbl:"Province",r:["Busan","Daegu","Gyeonggi-do","Incheon","Seoul","Ulsan"]},
+  SG: {lbl:"Region",r:["Central Region","East Region","North Region","North-East Region","West Region"]},
+  AE: {lbl:"Emirate",r:["Abu Dhabi","Ajman","Dubai","Fujairah","Ras Al Khaimah","Sharjah","Umm Al Quwain"]},
+  SA: {lbl:"Region",r:["Al Madinah","Asir","Eastern Province","Makkah","Najran","Riyadh"]},
+  ZA: {lbl:"Province",r:["Eastern Cape","Gauteng","KwaZulu-Natal","Western Cape"]},
+  BR: {lbl:"State",r:["Bahia","Distrito Federal","Minas Gerais","Parana","Rio de Janeiro","Rio Grande do Sul","Sao Paulo"]},
+  MX: {lbl:"State",r:["Ciudad de Mexico","Guanajuato","Jalisco","Nuevo Leon","Yucatan"]},
+  AR: {lbl:"Province",r:["Buenos Aires","Cordoba","Mendoza","Santa Fe","Tucuman"]},
+  CO: {lbl:"Department",r:["Antioquia","Bogota D.C.","Cundinamarca","Valle del Cauca"]},
+  MA: {lbl:"Region",r:["Casablanca-Settat","Fes-Meknes","Marrakech-Safi","Rabat-Sale-Kenitra"]},
+  DZ: {lbl:"Wilaya",r:["Algiers","Constantine","Oran","Setif"]},
+  TN: {lbl:"Governorate",r:["Ariana","Sfax","Sousse","Tunis"]},
+  SN: {lbl:"Region",r:["Dakar","Saint-Louis","Thies"]},
+  NG: {lbl:"State",r:["Abia","FCT Abuja","Kano","Lagos","Ogun","Oyo","Rivers"]},
+  KE: {lbl:"County",r:["Kiambu","Kisumu","Mombasa","Nairobi","Nakuru"]}
+ };
+ var data = REGIONS[val];
+ if(data){
+  st.innerHTML = '<option value="">Select ' + data.lbl.toLowerCase() + '</option>' + data.r.map(function(r){return '<option>' + r.toUpperCase() + '</option>';}).join('');
+ } else {
+  st.innerHTML = '<option value="">Not required</option>';
+ }
+};
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+
+window.addEventListener('popstate', function(e){
+  var hash = (location.hash||'#home').slice(1);
+  showPage(hash);
+});
+
+renderProducts('featured-grid', PRODUCTS.slice(0,4));
+renderProducts('shop-grid', PRODUCTS);
+renderProduct(state.currentProduct);
+updateCount();
+
+var initial = (location.hash||'#home').slice(1);
+if(document.getElementById('page-'+initial)) showPage(initial);
+})();
+</script>
+</body></html>
