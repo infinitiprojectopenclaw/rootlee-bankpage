@@ -923,6 +923,14 @@ footer .pay-logo{border-color:#333}
 (function(){
 'use strict';
 
+// Preserve GitHub Pages subdirectory base path even after pushState to '/'
+var BASE_PATH = (function(){
+  var p = window.location.pathname;
+  p = p.replace(/\/[^\/]*$/, '/');
+  return p;
+})();
+
+
 /* ⚠️ REMPLACER les 8 produits par le JSON Colin lors de chaque bankpage */
 /* ⚠️ Images : URL absolue HTTPS (wsrv.nl / ImgBB / GitHub raw) OU relative /pN.png */
 /* ⚠️ Champ 'details' OBLIGATOIRE (compliance bancaire) */
@@ -931,35 +939,35 @@ var PRODUCTS = [
  {id:'p1',name:'Stainless Steel Pruning Shears',cat:'Cutting',sub:'Bypass blade, ergonomic grip.',price:7.99,
   desc:'Bypass pruning shears with stainless steel blade and ergonomic green grip for clean cuts.',sku:'001',short:'PRUNING\nSHEARS',bd:'BYPASS · 8.5 IN',
   details:'<strong>Material:</strong> Stainless steel blade, TPR ergonomic handle<br><br><strong>Length:</strong> 21 cm / 8.5 in<br><br><strong>Package Includes:</strong> 1x Pruning shears, safety lock<br><br><strong>Care Instructions:</strong> Wipe blade after use. Oil pivot monthly.<br><br><strong>Best For:</strong> Roses, stems, light branches, herb harvesting.',
-  img:'imgs/p1.png'},
+  img:BASE_PATH+'imgs/p1.png'},
  {id:'p2',name:'Garden Hand Trowel',cat:'Digging',sub:'Solid wood handle, oil finish.',price:14.99,
   desc:'Classic hand trowel with oil-finished wood handle and forged steel head.',sku:'002',short:'HAND\nTROWEL',bd:'12 IN · WOOD HANDLE',
   details:'<strong>Material:</strong> Forged steel head, FSC hardwood handle<br><br><strong>Length:</strong> 30 cm / 12 in<br><br><strong>Package Includes:</strong> 1x Hand trowel, care card<br><br><strong>Care Instructions:</strong> Wipe after each use. Oil wood once a year.<br><br><strong>Best For:</strong> Planting, transplanting, container gardening.',
-  img:'imgs/p2.png'},
+  img:BASE_PATH+'imgs/p2.png'},
  {id:'p3',name:'Folding Saw with Wood Handle',cat:'Cutting',sub:'Hardened teeth, locking mechanism.',price:24.99,
   desc:'Compact folding saw with hardened teeth, locking blade and hardwood handle.',sku:'003',short:'FOLDING\nSAW',bd:'180 MM · LOCKING',
   details:'<strong>Material:</strong> Hardened steel blade, FSC hardwood handle<br><br><strong>Blade:</strong> 180 mm, triple-cut teeth<br><br><strong>Package Includes:</strong> 1x Folding saw, belt clip<br><br><strong>Care Instructions:</strong> Clean blade after use. Store folded and locked.<br><br><strong>Best For:</strong> Branches, firewood prep, trail work.',
-  img:'imgs/p3.png'},
+  img:BASE_PATH+'imgs/p3.png'},
  {id:'p4',name:'3-Piece Hand Garden Tool Set',cat:'Digging',sub:'Trowel, weeder, cultivator.',price:29.99,
   desc:'Complete 3-piece hand tool set with forged steel heads and wooden handles.',sku:'004',short:'3-PIECE\nSET',bd:'3 PCS · FORGED',
   details:'<strong>Material:</strong> Forged steel heads, hardwood handles<br><br><strong>Set:</strong> 3 pieces (trowel, weeder, cultivator)<br><br><strong>Package Includes:</strong> 3x Hand tools, canvas pouch<br><br><strong>Care Instructions:</strong> Rinse after use. Dry thoroughly. Oil handles yearly.<br><br><strong>Best For:</strong> Daily garden work, weeding, planting, cultivating.',
-  img:'imgs/p4.png'},
+  img:BASE_PATH+'imgs/p4.png'},
  {id:'p5',name:'Premium Garden Gloves',cat:'Wearables',sub:'Leather palm, breathable mesh.',price:39.99,
   desc:'Heavy-duty gardening gloves with leather palm and breathable mesh back.',sku:'005',short:'GARDEN\nGLOVES',bd:'PAIR · LEATHER',
   details:'<strong>Material:</strong> Full-grain leather palm, breathable polyester mesh<br><br><strong>Size:</strong> Available in one adjustable size<br><br><strong>Package Includes:</strong> 1x Pair of garden gloves<br><br><strong>Care Instructions:</strong> Brush off dirt. Leather conditioner twice a year.<br><br><strong>Best For:</strong> Pruning, weeding, handling thorny plants.',
-  img:'imgs/p5.png'},
+  img:BASE_PATH+'imgs/p5.png'},
  {id:'p6',name:'Heavy-Duty Bypass Loppers',cat:'Cutting',sub:'Extended handles, alloy head.',price:44.99,
   desc:'Bypass loppers with 26-inch handles and hardened alloy cutting head.',sku:'006',short:'BYPASS\nLOPPERS',bd:'26 IN · BYPASS',
   details:'<strong>Material:</strong> Alloy steel head, aluminum handles with rubber grips<br><br><strong>Length:</strong> 66 cm / 26 in<br><br><strong>Package Includes:</strong> 1x Bypass loppers<br><br><strong>Care Instructions:</strong> Wipe head after use. Oil pivot. Store dry.<br><br><strong>Best For:</strong> Thick branches up to 35mm, fruit tree pruning.',
-  img:'imgs/p6.png'},
+  img:BASE_PATH+'imgs/p6.png'},
  {id:'p7',name:'Telescopic Hedge Trimmer',cat:'Cutting',sub:'Aluminum pole, reach up high.',price:49.99,
   desc:'Telescopic manual hedge trimmer extending up to 2.4 m with lightweight aluminum pole.',sku:'007',short:'TELESCOPIC\nTRIMMER',bd:'UP TO 2.4 M',
   details:'<strong>Material:</strong> Carbon steel shear head, aluminum telescopic pole<br><br><strong>Reach:</strong> Up to 2.4 m / 8 ft<br><br><strong>Package Includes:</strong> 1x Telescopic trimmer<br><br><strong>Care Instructions:</strong> Clean blade after use. Lubricate pivot point.<br><br><strong>Best For:</strong> High hedges, ornamental trees, boundary shrubs.',
-  img:'imgs/p7.png'},
+  img:BASE_PATH+'imgs/p7.png'},
  {id:'p8',name:'Premium Pruning Shears Kit',cat:'Accessories',sub:'Shears + leather pouch + sharpener.',price:59.99,
   desc:'Premium pruning shears kit with blade, sharpener and hand-stitched leather pouch.',sku:'008',short:'SHEARS\nKIT',bd:'KIT · LEATHER POUCH',
   details:'<strong>Material:</strong> Swiss steel blade, full-grain leather pouch, ceramic sharpener<br><br><strong>Length:</strong> Shears 20 cm<br><br><strong>Package Includes:</strong> 1x Shears, 1x Sharpener, 1x Leather pouch<br><br><strong>Care Instructions:</strong> Wipe blade after each use. Sharpen every 2-3 months.<br><br><strong>Best For:</strong> Heirloom gift, serious gardeners, herb farms.',
-  img:'imgs/p8.png'}
+  img:BASE_PATH+'imgs/p8.png'}
 ];
 
 var state = {cart:[], currentProduct:'p1', qty:1};
